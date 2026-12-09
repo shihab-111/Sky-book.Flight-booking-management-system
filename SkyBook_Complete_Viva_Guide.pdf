@@ -1,0 +1,500 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R ] /Count 6 >>
+endobj
+5 0 obj
+<< /Length 7561 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+0.110 0.310 0.850 rg 46.00 703.89 503.28 84.00 re f
+BT /F2 16.00 Tf 1.000 1.000 1.000 rg 62.00 761.89 Td (SkyBook -- Complete Project & Viva Study Guide) Tj ET
+BT /F1 10.50 Tf 0.880 0.930 1.000 rg 62.00 741.89 Td (Flight Ticket Booking System | Backend, Frontend, Database & All Mandatory SQL Features) Tj ET
+BT /F3 8.20 Tf 0.780 0.860 1.000 rg 62.00 721.89 Td (Course: CSE 311L \(Sec 05, Group 06\) | Stack: PHP 8 \(PDO\) + MySQL \(3NF\) + React/TS) Tj ET
+BT /F2 13.50 Tf 0.110 0.310 0.850 rg 46.00 683.89 Td (1. Overall System Architecture) Tj ET
+0.11 0.31 0.85 RG 1.2 w 46.00 678.89 m 549.28 678.89 l S
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 664.89 Td (SkyBook is a full-stack relational database application built around an 11-table 3NF MySQL database) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 651.09 Td (\(skybook_db\). It is delivered as a pure PHP + MySQL web application in /php/ \(run via XAMPP / VS Code\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 637.29 Td (alongside an interactive React + TypeScript live preview in /src/. All fares, payments, and refunds are) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 623.49 Td (displayed in Bangladeshi Taka \(Tk\).) Tj ET
+0.970 0.980 1.000 rg 46.00 425.69 503.28 181.00 re f
+0.800 0.860 0.940 RG 0.7 w 46.00 425.69 503.28 181.00 re S
+BT /F2 10.00 Tf 0.060 0.100 0.180 rg 58.00 591.69 Td (Technology Stack Summary) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 576.69 Td (Database Layer:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 132.53 576.69 Td (MySQL / MariaDB \(InnoDB engine\) in XAMPP. Uses 11 normalized 3NF tables, foreign keys with) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 563.69 Td (ON DELETE CASCADE, CHECK constraints, 2 Triggers, 2 Stored Functions, 2 Stored Procedures, and SELECT ...) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 550.69 Td (FOR UPDATE row locking.) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 534.69 Td (Backend Layer \(/php/\):) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 160.02 534.69 Td (PHP 8+ using PDO prepared statements \(blocks SQL injection\), password_hash\(\) /) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 521.69 Td (password_verify\(\), HTTP-only session cookies, CSRF tokens on all POST forms, and htmlspecialchars\(\) output) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 508.69 Td (escaping.) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 492.69 Td (Frontend Layer:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 131.51 492.69 Td (Responsive HTML5 + CSS3 \(php/css/style.css\) for the PHP app, plus React 19, TypeScript,) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 479.69 Td (Tailwind CSS, Vite, and Lucide icons for the live preview \(/src/\).) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 463.69 Td (Authentication Rules:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 156.01 463.69 Td (Guests must register first \(customer role only\) and sign in before booking seats.) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 450.69 Td (Only one fixed administrator account \(admin@skybook.com / admin123\) can sign in via Admin Login in the) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 437.69 Td (footer.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 413.69 Td (How a Request Flows \(Browser -> PHP -> MySQL -> Browser\)) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 398.69 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 398.69 Td (1. Search Flights:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 142.36 398.69 Td (User enters keyword, route, date, or class in index.php. PHP builds a prepared SQL query) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 385.29 Td (with JOINs, LIKE, fn_calculate_seat_fare\(\), and LIMIT/OFFSET, then renders matching flights.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 369.39 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 369.39 Td (2. Seat Selection & Locking:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 189.89 369.39 Td (User clicks Select Seat -> seat_select.php. If not signed in, user is) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 355.99 Td (redirected to login.php or register.php first and returned to the chosen flight.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 340.09 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 340.09 Td (3. Atomic Booking:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 149.65 340.09 Td (On checkout, seat_select.php starts a DB transaction, locks the chosen seat row with) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 326.69 Td (FOR UPDATE, inserts Booking \('PENDING' -> fires trg_booking_created_audit\), marks Seat 'BOOKED', inserts) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 313.29 Td (Passenger & Payment, updates Booking to 'CONFIRMED' \(fires trg_booking_status_audit\), and commits.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 297.39 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 297.39 Td (4. Manage or Cancel:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 158.03 297.39 Td (Under My Bookings \(my_bookings.php\), the customer can edit passenger details, delete) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 283.99 Td (cancelled tickets, or cancel a confirmed ticket by calling sp_cancel_booking_with_refund\(\), which) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 270.59 Td (applies Refund_Policy and releases seats.) Tj ET
+BT /F2 13.50 Tf 0.110 0.310 0.850 rg 46.00 248.69 Td (2. Complete 3NF Database Design \(11 Tables in skybook_db\)) Tj ET
+0.11 0.31 0.85 RG 1.2 w 46.00 243.69 m 549.28 243.69 l S
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 229.69 Td (All tables live in php/sql/skybook.sql using the InnoDB engine to support foreign keys and ACID) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 215.89 Td (transactions.) Tj ET
+0.960 0.970 0.990 rg 46.00 61.09 503.28 138.00 re f
+0.820 0.860 0.920 RG 0.7 w 46.00 61.09 503.28 138.00 re S
+BT /F2 8.50 Tf 0.110 0.310 0.850 rg 56.00 187.09 Td (Relational Schema Overview \(11 Tables\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 174.09 Td ([User] --1:N--> [Booking] <--N:1-- [Flight] <--N:1-- [Aircraft] <--N:1-- [Airline]) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 162.69 Td (                   |                  |                                      ^) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 151.29 Td (                   | 1:N              | 1:N                                  |) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 139.89 Td (                   v                  v                                      |) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 128.49 Td (             [Passenger] --N:1--> [Seat]      [Airport] \(origin_id / dest_id\)+) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 117.09 Td (                   |) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 105.69 Td (      +------------+------------+) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 94.29 Td (      | 1:1                     | 1:N) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 82.89 Td (      v                         v) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 71.49 Td (  [Payment] --N:1--> [Refund_Policy]     [Booking_Audit]) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 1 of 6) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 9721 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 787.89 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 787.89 Td (1. User:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 97.38 787.89 Td (user_id \(PK\), full_name, email \(UNIQUE\), password_hash, phone, role ENUM\('customer','admin'\). Stores) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 774.79 Td (registered customers and the single fixed administrator.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 759.19 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 759.19 Td (2. Airline:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 105.47 759.19 Td (airline_id \(PK\), name, iata_code \(CHAR 2 UNIQUE\), country. Stores carriers such as BG, BS, EK, SQ,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 746.09 Td (QR.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 730.49 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 730.49 Td (3. Airport:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 107.48 730.49 Td (airport_id \(PK\), name, iata_code \(CHAR 3 UNIQUE\), city, country. Referenced twice by Flight) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 717.39 Td (\(origin_id and dest_id\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 701.79 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 701.79 Td (4. Aircraft:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 109.51 701.79 Td (aircraft_id \(PK\), model, total_seats, airline_id \(FK -> Airline\). Stores fleet models owned by) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 688.69 Td (each airline.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 673.09 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 673.09 Td (5. Flight:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 101.92 673.09 Td (flight_id \(PK\), flight_no, airline_id \(FK\), aircraft_id \(FK\), origin_id \(FK -> Airport\), dest_id \(FK) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 659.99 Td (-> Airport\), departure_time, arrival_time, base_price, CHECK \(origin_id <> dest_id\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 644.39 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 644.39 Td (6. Seat:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 96.37 644.39 Td (seat_id \(PK\), seat_no, class ENUM\('First','Business','Economy'\), status ENUM\('AVAILABLE','BOOKED'\),) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 631.29 Td (flight_id \(FK ON DELETE CASCADE\), UNIQUE\(flight_id, seat_no\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 615.69 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 615.69 Td (7. Booking:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 113.55 615.69 Td (booking_id \(PK\), booking_date, status ENUM\('PENDING','CONFIRMED','CANCELLED'\), total_amount,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 602.59 Td (user_id \(FK -> User\), flight_id \(FK -> Flight\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 586.99 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 586.99 Td (8. Passenger:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 123.18 586.99 Td (passenger_id \(PK\), full_name, passport_no, date_of_birth, booking_id \(FK ON DELETE CASCADE\),) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 573.89 Td (seat_id \(FK -> Seat\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 558.29 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 558.29 Td (9. Refund_Policy:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 140.36 558.29 Td (policy_id \(PK\), min_hours_before, refund_percent. Defines cancellation refund tiers:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 545.19 Td (72h->90%, 24h->60%, 6h->25%, 0h->0%.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 529.59 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 529.59 Td (10. Payment:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 120.14 529.59 Td (payment_id \(PK\), method, amount, payment_status ENUM\('PENDING','PAID','REFUNDED'\), paid_at,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 516.49 Td (booking_id \(FK UNIQUE ON DELETE CASCADE\), policy_id \(FK -> Refund_Policy\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 500.89 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 500.89 Td (11. Booking_Audit:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 146.92 500.89 Td (audit_id \(PK\), old_status, new_status, changed_at, booking_id \(FK ON DELETE CASCADE\).) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 487.79 Td (Populated strictly by database triggers.) Tj ET
+BT /F2 13.50 Tf 0.110 0.310 0.850 rg 46.00 466.19 Td (3. Complete File-by-File Breakdown) Tj ET
+0.11 0.31 0.85 RG 1.2 w 46.00 461.19 m 549.28 461.19 l S
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 443.19 Td (A. PHP + MySQL Backend & Templates \(/php/\)) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 428.19 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 428.19 Td (php/sql/skybook.sql:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 154.52 428.19 Td (Master database script. Drops/creates skybook_db, all 11 tables, 2 triggers, 2 stored) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 415.09 Td (functions, 2 stored procedures, fixed admin account, 5 airlines, 8 airports, 6 aircraft, 4 refund policies,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 401.99 Td (10 flights, and 460 initial seats.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 386.39 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 386.39 Td (php/config/db.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 146.40 386.39 Td (Central connection & security hub. Opens PDO connection, starts session, ensures) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 373.29 Td (admin@skybook.com exists, and defines helpers: e\(\) for XSS escaping, safe_redirect\(\) against open) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 360.19 Td (redirects, csrf_token\(\)/verify_csrf\(\), require_login\(\), and require_admin\(\).) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 344.59 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 344.59 Td (php/includes/header.php & footer.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 231.36 344.59 Td (Shared navigation shell. Header shows Flights, My Bookings, and Sign) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 331.49 Td (In/Out \(no Admin button in header\). Footer shows Admin Login \(login.php?redirect=admin.php\) or Admin) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 318.39 Td (Dashboard if signed in as admin.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 302.79 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 302.79 Td (php/register.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 138.83 302.79 Td (Customer-only sign-up form. Validates name/email/phone/password \(>=6 chars\), blocks) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 289.69 Td (admin@skybook.com, hashes password with password_hash\(\), inserts User with hardcoded role='customer', and) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 276.59 Td (redirects to login.php.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 260.99 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 260.99 Td (php/login.php & logout.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 185.83 260.99 Td (Verifies email + password_verify\(\), regenerates session ID, sets) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 247.89 Td ($_SESSION['user']. When redirect=admin.php, displays 'Administrator Sign In', hides the Register link, and) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 234.79 Td (allows only admin@skybook.com. logout.php clears the session.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 219.19 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 219.19 Td (php/index.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 129.22 219.19 Td (Home hero banner & flight search. Runs a 5-table JOIN query filtered by LIKE keyword) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 206.09 Td (\(flight/airline/city/IATA\), origin, destination, date, and cabin class, calculates display price with) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 192.99 Td (fn_calculate_seat_fare\(\), and paginates with LIMIT/OFFSET.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 177.39 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 177.39 Td (php/seat_select.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 154.52 177.39 Td (Displays cabin seat grid \(46 seats per flight\) + live occupancy via) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 164.29 Td (fn_flight_occupancy_pct\(\). Guests see a Sign In / Register First notice. On POST, locks seat with FOR) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 151.19 Td (UPDATE, computes price via fn_calculate_seat_fare\(\), and creates Booking, Passenger, and Payment) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 138.09 Td (atomically.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 122.49 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 122.49 Td (php/my_bookings.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 164.11 122.49 Td (Login-protected itinerary page. Joins 8 tables, filters by user_id \(unless admin\),) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 109.39 Td (supports LIKE search & LIMIT pagination, updates Passenger details \(CRUD Update\), cancels confirmed tickets) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 96.29 Td (via CALL sp_cancel_booking_with_refund\(?\), and deletes cancelled tickets.) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 2 of 6) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7729 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 787.89 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 787.89 Td (php/admin.php:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 132.25 787.89 Td (Admin-only dashboard guarded by require_admin\(\). Runs 2 complex analytics queries \(KPIs +) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 774.79 Td (7-table Route Revenue\), manages Customer Flight Bookings \(9-table JOIN, LIKE search, LIMIT pagination,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 761.69 Td (cancel/delete\), full CRUD for Flights/Airlines/Airports/Aircraft, paginated Booking_Audit log, and) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 748.59 Td (Refund_Policy table.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 728.99 Td (B. React + TypeScript Live Preview \(/src/\)) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 713.99 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 713.99 Td (src/App.tsx & src/types/skybook.ts:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 218.25 713.99 Td (Central client state mirroring the 11 SQL tables, persisted in) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 700.89 Td (localStorage so registered customers, sessions, bookings, and seat locks survive browser reloads.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 685.29 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 685.29 Td (src/data/seedData.ts:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 155.54 685.29 Td (Initial airlines, airports, aircraft, 10 flights \(Tk fares\), seat generator, refund) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 672.19 Td (policy resolver, and fixed admin constants.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 656.59 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 656.59 Td (src/components/FlightSearchView.tsx & BookingFlowModal.tsx:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 643.49 Td (Flight search \(keyword, route, date, class, pagination\) and 4-step seat map, passenger details, payment,) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 630.39 Td (and receipt modal.) Tj ET
+BT /F2 9.10 Tf 0.110 0.310 0.850 rg 48.00 614.79 Td (*) Tj ET
+BT /F2 9.10 Tf 0.060 0.100 0.180 rg 59.00 614.79 Td (src/components/MyBookingsView.tsx, AuthModal.tsx & AdminConsoleView.tsx:) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 601.69 Td (Customer booking management, sign-in/register modal \(adminOnly mode hides registration\), and Admin Console) Tj ET
+BT /F1 9.10 Tf 0.180 0.230 0.320 rg 59.00 588.59 Td (\(KPIs, Route Analytics, Customer Bookings, CRUD tabs, Audit Trail, Refund Rules\).) Tj ET
+BT /F2 13.50 Tf 0.110 0.310 0.850 rg 46.00 566.99 Td (4. Mandatory Project Requirements: Exact Files, SQL & How They Work) Tj ET
+0.11 0.31 0.85 RG 1.2 w 46.00 561.99 m 549.28 561.99 l S
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 543.99 Td (Requirement 1: More than 5 Database Tables \(11 Tables\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 528.99 Td (File: php/sql/skybook.sql. Implements 11 3NF tables: User, Airline, Airport, Aircraft, Flight, Seat,) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 515.19 Td (Booking, Passenger, Refund_Policy, Payment, and Booking_Audit. Foreign keys enforce referential) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 501.39 Td (integrity \(e.g., deleting a cancelled Booking cascades to Passenger, Payment, and Booking_Audit, while) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 487.59 Td (deleting an Airline or Airport referenced by active Flights is blocked by MySQL FK constraints\).) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 466.79 Td (Requirement 2: Role-Based Access Control \(2 Roles\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 451.79 Td (Files: php/config/db.php, php/register.php, php/login.php, php/seat_select.php, php/my_bookings.php,) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 437.99 Td (php/admin.php.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 421.19 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 421.19 Td (Customer Role \('customer'\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 189.64 421.19 Td (Assigned automatically in register.php \(users cannot pick a role\). Customers) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 407.79 Td (can browse flights, register/sign in to book seats, and view/edit/cancel ONLY bookings matching their) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 394.39 Td (user_id \(checked in my_bookings.php: b.user_id = :uid and ownership checks on POST\).) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 378.49 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 378.49 Td (Admin Role \('admin'\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 160.39 378.49 Td (Restricted to a single fixed account \(admin@skybook.com\). Every request to admin.php) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 365.09 Td (calls require_admin\(\), which verifies both role === 'admin' AND email === 'admin@skybook.com';) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 351.69 Td (unauthorized users receive HTTP 403 and redirect to index.php.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 331.79 Td (Requirement 3: Database Triggers \(2 Triggers\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 316.79 Td (File: php/sql/skybook.sql \(lines 157-175\). Fired automatically by seat_select.php, my_bookings.php, and) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 302.99 Td (admin.php.) Tj ET
+0.960 0.970 0.990 rg 46.00 113.99 503.28 172.20 re f
+0.820 0.860 0.920 RG 0.7 w 46.00 113.99 503.28 172.20 re S
+BT /F2 8.50 Tf 0.110 0.310 0.850 rg 56.00 274.19 Td (Booking_Audit Triggers \(No manual INSERT into Booking_Audit anywhere in PHP\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 261.19 Td (CREATE TRIGGER trg_booking_created_audit AFTER INSERT ON Booking FOR EACH ROW) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 249.79 Td (BEGIN) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 238.39 Td (  INSERT INTO Booking_Audit \(old_status, new_status, changed_at, booking_id\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 226.99 Td (  VALUES \('NEW', NEW.status, NOW\(\), NEW.booking_id\);) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 215.59 Td (END;) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 204.19 Td () Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 192.79 Td (CREATE TRIGGER trg_booking_status_audit AFTER UPDATE ON Booking FOR EACH ROW) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 181.39 Td (BEGIN) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 169.99 Td (  IF OLD.status <> NEW.status THEN) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 158.59 Td (    INSERT INTO Booking_Audit \(old_status, new_status, changed_at, booking_id\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 147.19 Td (    VALUES \(OLD.status, NEW.status, NOW\(\), NEW.booking_id\);) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 135.79 Td (  END IF;) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 124.39 Td (END;) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 101.99 Td (Requirement 4: Stored Functions \(2 Functions\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 86.99 Td (File: php/sql/skybook.sql \(lines 177-212\). Integrated directly into SELECT queries across index.php,) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 73.19 Td (seat_select.php, and admin.php.) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 3 of 6) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 8388 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 787.89 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 787.89 Td (fn_calculate_seat_fare\(p_base_price, p_class\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 274.02 787.89 Td (Returns Economy = 1.00x, Business = 1.85x, First = 3.10x) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 774.49 Td (rounded to whole Tk. Called in index.php to show class-specific fares and in seat_select.php to) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 761.09 Td (calculate exact checkout total.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 745.19 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 745.19 Td (fn_flight_occupancy_pct\(p_flight_id\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 231.65 745.19 Td (Counts booked vs total seats for a flight and returns occupancy) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 731.79 Td (percentage. Called in seat_select.php header and admin.php \(both Scheduled Flights list and Complex) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 718.39 Td (Route Analytics\).) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 698.49 Td (Requirement 5: Stored Procedures \(2 Procedures\)) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 683.49 Td (File: php/sql/skybook.sql \(lines 214-289\). Executed via PDO CALL statements in admin.php and) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 669.69 Td (my_bookings.php.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 652.89 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 652.89 Td (sp_generate_seats_for_flight\(IN p_flight_id\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 263.52 652.89 Td (Called by admin.php right after INSERT INTO Flight.) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 639.49 Td (Automatically inserts 46 seats \(Rows 1-2 First, Rows 3-4 Business, Rows 5-9 Economy\) so a new flight is) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 626.09 Td (immediately bookable.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 610.19 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 610.19 Td (sp_cancel_booking_with_refund\(IN p_booking_id\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 596.79 Td (Called by my_bookings.php and admin.php when cancelling a booking. Computes hours before departure with) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 583.39 Td (TIMESTAMPDIFF, selects the matching Refund_Policy row \(90%/60%/25%/0%\), sets Booking.status='CANCELLED') Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 569.99 Td (\(firing trg_booking_status_audit\), sets Payment.payment_status='REFUNDED' with policy_id, and resets) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 556.59 Td (booked Seat rows back to 'AVAILABLE'.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 536.69 Td (Requirement 6: JOIN Operations Across Multiple Related Tables) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 521.69 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 521.69 Td (php/index.php \(5-table JOIN\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 195.09 521.69 Td (Joins Flight + Airline + Aircraft + Airport \(origin\) + Airport \(destination\)) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 508.29 Td (+ LEFT JOIN Seat to show airline names, aircraft models, city names, and open seat counts.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 492.39 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 492.39 Td (php/seat_select.php \(5-table JOIN\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 221.22 492.39 Td (Joins Flight + Airline + Aircraft + Airport x2 for complete flight) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 478.99 Td (metadata.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 463.09 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 463.09 Td (php/my_bookings.php \(8-table JOIN\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 231.13 463.09 Td (Joins Booking + User + Flight + Airport x2 + Passenger + Seat +) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 449.69 Td (Payment + Refund_Policy to render complete tickets.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 433.79 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 433.79 Td (php/admin.php Customer Bookings \(9-table JOIN\):) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 420.39 Td (Joins Booking, User, Flight, Airline, Airport x2, Payment, Refund_Policy, Passenger, and Seat using) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 406.99 Td (GROUP_CONCAT for multi-passenger/seat summaries.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 387.09 Td (Requirement 7: Pagination Using SQL LIMIT) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 372.09 Td (Implemented across 5 separate views using COUNT\(*\) for page totals and prepared LIMIT :limit_rows OFFSET) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 358.29 Td (:offset_rows bound as PDO::PARAM_INT:) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 341.49 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 341.49 Td (php/index.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 131.37 341.49 Td (4 flights per page \(?page=1, 2, ...\), preserving active search filters in pagination) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 328.09 Td (links.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 312.19 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 312.19 Td (php/my_bookings.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 167.41 312.19 Td (5 bookings per page \(?page=1, 2, ...\).) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 296.29 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 296.29 Td (php/admin.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 134.50 296.29 Td (Customer Flight Bookings \(5/page via ?booking_page=\), Scheduled Flights \(5/page via) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 282.89 Td (?flight_page=\), and Booking Audit Trail \(6/page via ?audit_page=\).) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 262.99 Td (Requirement 8: Complex Dashboard SQL Query) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 247.99 Td (File: php/admin.php \(lines 127-174\). Runs two non-trivial analytical queries powering the top KPI cards) Tj ET
+BT /F1 9.60 Tf 0.180 0.230 0.320 rg 46.00 234.19 Td (and the Route Performance table:) Tj ET
+0.960 0.970 0.990 rg 46.00 56.59 503.28 160.80 re f
+0.820 0.860 0.920 RG 0.7 w 46.00 56.59 503.28 160.80 re S
+BT /F2 8.50 Tf 0.110 0.310 0.850 rg 56.00 205.39 Td (7-Table Route Revenue & Occupancy Complex Query \(php/admin.php\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 192.39 Td (SELECT CONCAT\(o.iata_code, ' -> ', d.iata_code\) AS route_code,) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 180.99 Td (  COUNT\(DISTINCT f.flight_id\) AS flight_count,) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 169.59 Td (  ROUND\(AVG\(fn_flight_occupancy_pct\(f.flight_id\)\), 1\) AS avg_occupancy_pct,) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 158.19 Td (  COUNT\(DISTINCT CASE WHEN b.status='CONFIRMED' THEN b.booking_id END\) AS confirmed_cnt,) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 146.79 Td (  COALESCE\(SUM\(CASE WHEN b.status='CONFIRMED' THEN b.total_amount ELSE 0 END\), 0\)) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 135.39 Td (    AS gross_revenue,) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 123.99 Td (  COALESCE\(SUM\(CASE WHEN p.payment_status='REFUNDED') Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 112.59 Td (    THEN ROUND\(p.amount*\(COALESCE\(rp.refund_percent,0\)/100\),0\) ELSE 0 END\), 0\) AS refunded) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 101.19 Td (FROM Flight f JOIN Airport o ... JOIN Airport d ...) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 89.79 Td (  LEFT JOIN Booking/Passenger/Payment/Refund_Policy) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 78.39 Td (GROUP BY o.iata_code, d.iata_code, o.city, d.city HAVING flight_count >= 1) Tj ET
+BT /F3 8.10 Tf 0.100 0.140 0.220 rg 56.00 66.99 Td (ORDER BY gross_revenue DESC, avg_occupancy_pct DESC;) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 4 of 6) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 7046 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 783.89 Td (Requirement 9: Search Using SQL LIKE Operator) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 768.89 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 768.89 Td (php/index.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 131.37 768.89 Td (Keyword box filters with LIKE :kw across f.flight_no, al.name, o.city, o.iata_code,) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 755.49 Td (d.city, and d.iata_code.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 739.59 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 739.59 Td (php/my_bookings.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 167.41 739.59 Td (Booking search filters with LIKE across f.flight_no, origin/destination IATA,) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 726.19 Td (ps.full_name, and b.status.) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 710.29 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 710.29 Td (php/admin.php:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 134.50 710.29 Td (Customer Bookings search \(?bq=\) uses LIKE across booking_id, customer name/email,) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 696.89 Td (flight_no, route, status, and EXISTS\(Passenger LIKE\); Flights search \(?q=\) filters flights, airlines,) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 683.49 Td (and routes.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 663.59 Td (Requirement 10: Complete CRUD Operations) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 648.59 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 648.59 Td (Create:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 96.38 648.59 Td (Register customer \(register.php\), book flight/passenger/payment \(seat_select.php\), add) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 635.19 Td (Flight/Airline/Airport/Aircraft \(admin.php\).) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 619.29 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 619.29 Td (Read:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 90.11 619.29 Td (Flight search \(index.php\), seat grid \(seat_select.php\), customer/admin bookings \(my_bookings.php,) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 605.89 Td (admin.php\), KPIs & Audit Trail \(admin.php\).) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 589.99 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 589.99 Td (Update:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 98.99 589.99 Td (Edit passenger name/passport/DOB on confirmed bookings \(my_bookings.php\), update) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 576.59 Td (Flight/Airline/Airport/Aircraft \(admin.php\), cancel booking \(sp_cancel_booking_with_refund\).) Tj ET
+BT /F2 9.40 Tf 0.110 0.310 0.850 rg 48.00 560.69 Td (*) Tj ET
+BT /F2 9.40 Tf 0.060 0.100 0.180 rg 59.00 560.69 Td (Delete:) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 95.34 560.69 Td (Delete cancelled bookings \(my_bookings.php, admin.php\), delete Flight/Airline/Airport/Aircraft) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 59.00 547.29 Td (\(admin.php with FK protection\).) Tj ET
+BT /F2 13.50 Tf 0.110 0.310 0.850 rg 46.00 525.39 Td (5. Top Viva Questions & Ready Answers) Tj ET
+0.11 0.31 0.85 RG 1.2 w 46.00 520.39 m 549.28 520.39 l S
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 502.39 Td (Q1: How do you prevent two customers from booking the same seat at the same time?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 487.39 Td (In php/seat_select.php, booking runs inside $pdo->beginTransaction\(\). Before inserting a booking, we run) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 473.79 Td (SELECT seat_id, status FROM Seat WHERE seat_id = ? AND flight_id = ? FOR UPDATE. MySQL locks that seat) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 460.19 Td (row until COMMIT, so a second user waits and sees status = 'BOOKED', preventing double-booking.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 439.59 Td (Q2: How is SQL Injection prevented across all search and CRUD forms?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 424.59 Td (Every dynamic SQL query uses PDO prepared statements with bound parameters \(PDO::ATTR_EMULATE_PREPARES =>) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 410.99 Td (false\). User input never gets concatenated directly into SQL strings; even LIMIT and OFFSET values are) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 397.39 Td (explicitly bound with PDO::PARAM_INT.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 376.79 Td (Q3: Why does the database have Refund_Policy and how does cancellation work?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 361.79 Td (Instead of hardcoding refund rules in PHP, Refund_Policy stores percentage tiers by hours before) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 348.19 Td (departure \(72+h=90%, 24-71h=60%, 6-23h=25%, <6h=0%\). Calling sp_cancel_booking_with_refund\(?\) calculates) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 334.59 Td (hours left, picks the highest qualifying tier, sets Payment to REFUNDED, sets Booking to CANCELLED, and) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 320.99 Td (frees the Seat.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 300.39 Td (Q4: How do you ensure Audit Logs cannot be faked or skipped?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 285.39 Td (PHP never executes INSERT INTO Booking_Audit. Only MySQL triggers trg_booking_created_audit \(AFTER) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 271.79 Td (INSERT\) and trg_booking_status_audit \(AFTER UPDATE\) write audit records automatically whenever Booking) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 258.19 Td (changes.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 237.59 Td (Q5: Can a user sign up as an Administrator?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 222.59 Td (No. register.php forces role='customer' and rejects admin@skybook.com. Admin access is only via Admin) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 208.99 Td (Login in the footer, and require_admin\(\) in config/db.php verifies both role==='admin' and) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 195.39 Td (email==='admin@skybook.com'.) Tj ET
+BT /F2 11.00 Tf 0.060 0.100 0.180 rg 46.00 174.79 Td (Q6: What happens if Admin tries to delete an Airline or Flight that has bookings?) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 159.79 Td (MySQL foreign key constraints reject the delete cleanly. PHP catches the PDOException in a try/catch) Tj ET
+BT /F1 9.40 Tf 0.180 0.230 0.320 rg 54.00 146.19 Td (block and shows a friendly error explaining that existing flights or bookings reference that record.) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 5 of 6) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2223 >>
+stream
+0.97 0.98 0.99 rg
+0 811.89 595.28 30 re f
+0.88 0.91 0.95 RG 0.5 w
+0 811.89 m 595.28 811.89 l S
+BT /F2 8.50 Tf 0.350 0.420 0.520 rg 46.00 821.89 Td (SkyBook -- Flight Ticket Booking System | Complete Viva & Technical Guide) Tj ET
+0.970 0.980 1.000 rg 46.00 632.89 503.28 155.00 re f
+0.800 0.860 0.940 RG 0.7 w 46.00 632.89 503.28 155.00 re S
+BT /F2 10.00 Tf 0.060 0.100 0.180 rg 58.00 772.89 Td (Quick Live Demo Flow During Viva \(2 Minutes\)) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 757.89 Td (1. Search & Pagination:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 163.53 757.89 Td (Open index.php, search with a keyword like 'Dubai' or 'BG', filter by Business) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 744.89 Td (class to show fn_calculate_seat_fare\(\) in Tk, then click Next Page \(LIMIT\).) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 728.89 Td (2. Register & Book Seat:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 167.53 728.89 Td (Click Select Seat -> Register First as a new customer -> Sign In -> pick a seat ->) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 715.89 Td (enter passenger details & pay -> show confirmed ticket in My Bookings.) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 699.89 Td (3. Update, Cancel & Delete:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 179.53 699.89 Td (In My Bookings, edit passenger passport \(Update\), click Cancel to trigger) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 686.89 Td (sp_cancel_booking_with_refund, then delete the cancelled record \(Delete\).) Tj ET
+BT /F2 9.00 Tf 0.110 0.310 0.850 rg 58.00 670.89 Td (4. Admin Dashboard:) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 153.51 670.89 Td (Click Admin Login in the footer \(admin@skybook.com / admin123\). Show Complex Route) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 657.89 Td (Revenue table, Customer Flight Bookings, add/delete a Flight \(auto-generating 46 seats\), and show) Tj ET
+BT /F1 9.00 Tf 0.180 0.230 0.320 rg 58.00 644.89 Td (Booking_Audit trigger rows.) Tj ET
+0.88 0.91 0.95 RG 0.5 w 46.00 34 m 549.28 34 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46.00 20 Td (SkyBook | CSE 311L Database Management System Lab) Tj ET
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 491.28 20 Td (Page 6 of 6) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000000315 00000 n 
+0000007928 00000 n 
+0000008080 00000 n 
+0000017853 00000 n 
+0000018005 00000 n 
+0000025786 00000 n 
+0000025939 00000 n 
+0000034380 00000 n 
+0000034534 00000 n 
+0000041633 00000 n 
+0000041787 00000 n 
+0000044063 00000 n 
+0000044217 00000 n 
+trailer
+<< /Size 18 /Root 17 0 R >>
+startxref
+44267
+%%EOF
