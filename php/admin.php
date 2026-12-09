@@ -582,13 +582,13 @@ include __DIR__ . '/includes/header.php';
     <?php if ($totalFlightPages > 1): ?>
       <nav class="pagination" style="margin-bottom: 28px;" aria-label="Flights pagination">
         <?php if ($flightPage > 1): ?>
-          <a class="page-link" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'flight_page' => $flightPage - 1, 'audit_page' => $auditPage]))) ?>">Previous</a>
+          <a class="page-link" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'bq' => $bookingSearch ?: null, 'booking_page' => $bookingPage, 'flight_page' => $flightPage - 1, 'audit_page' => $auditPage]))) ?>">Previous</a>
         <?php endif; ?>
         <?php for ($p = 1; $p <= $totalFlightPages; $p++): ?>
-          <a class="page-link <?= $p === $flightPage ? 'active' : '' ?>" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'flight_page' => $p, 'audit_page' => $auditPage]))) ?>"><?= $p ?></a>
+          <a class="page-link <?= $p === $flightPage ? 'active' : '' ?>" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'bq' => $bookingSearch ?: null, 'booking_page' => $bookingPage, 'flight_page' => $p, 'audit_page' => $auditPage]))) ?>"><?= $p ?></a>
         <?php endfor; ?>
         <?php if ($flightPage < $totalFlightPages): ?>
-          <a class="page-link" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'flight_page' => $flightPage + 1, 'audit_page' => $auditPage]))) ?>">Next</a>
+          <a class="page-link" href="admin.php?<?= e(http_build_query(array_filter(['q' => $flightSearch ?: null, 'bq' => $bookingSearch ?: null, 'booking_page' => $bookingPage, 'flight_page' => $flightPage + 1, 'audit_page' => $auditPage]))) ?>">Next</a>
         <?php endif; ?>
       </nav>
     <?php endif; ?>

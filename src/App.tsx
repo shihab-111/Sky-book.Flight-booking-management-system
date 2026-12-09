@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Aircraft,
   Airline,
@@ -16,6 +16,7 @@ import {
   User,
 } from './types/skybook';
 import {
+  FIXED_ADMIN_EMAIL,
   generateSeatsForFlight,
   INITIAL_AIRCRAFT,
   INITIAL_AIRLINES,
@@ -36,22 +37,69 @@ import { MyBookingsView } from './components/MyBookingsView';
 import { AdminConsoleView } from './components/AdminConsoleView';
 import { AuthModal } from './components/AuthModal';
 
+function readStored<T>(key: string, fallback: T): T {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function usePersistedState<T>(key: string, initialValue: T | (() => T)) {
+  const [value, setValue] = useState<T>(() => {
+    const fallback = typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue;
+    return readStored<T>(key, fallback);
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [key, value]);
+
+  return [value, setValue] as const;
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('flights');
 
-  // Relational tables in reactive state (mirroring SkyBook 3NF ERD)
-  const [users, setUsers] = useState<User[]>(INITIAL_USERS);
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [airlines, setAirlines] = useState<Airline[]>(INITIAL_AIRLINES);
-  const [airports, setAirports] = useState<Airport[]>(INITIAL_AIRPORTS);
-  const [aircraft, setAircraft] = useState<Aircraft[]>(INITIAL_AIRCRAFT);
-  const [flights, setFlights] = useState<Flight[]>(INITIAL_FLIGHTS);
-  const [seats, setSeats] = useState<Seat[]>(INITIAL_SEATS);
-  const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);
-  const [passengers, setPassengers] = useState<Passenger[]>(INITIAL_PASSENGERS);
-  const [payments, setPayments] = useState<Payment[]>(INITIAL_PAYMENTS);
+  // Relational tables in reactive + persisted state (mirroring SkyBook 3NF ERD)
+  const [users, setUsers] = usePersistedState<User[]>('skybook_v2_users', INITIAL_USERS);
+  const [currentUser, setCurrentUser] = usePersistedState<User | null>('skybook_v2_session', null);
+  const [airlines, setAirlines] = usePersistedState<Airline[]>('skybook_v2_airlines', INITIAL_AIRLINES);
+  const [airports, setAirports] = usePersistedState<Airport[]>('skybook_v2_airports', INITIAL_AIRPORTS);
+  const [aircraft, setAircraft] = usePersistedState<Aircraft[]>('skybook_v2_aircraft', INITIAL_AIRCRAFT);
+  const [flights, setFlights] = usePersistedState<Flight[]>('skybook_v2_flights', INITIAL_FLIGHTS);
+  const [seats, setSeats] = usePersistedState<Seat[]>('skybook_v2_seats', INITIAL_SEATS);
+  const [bookings, setBookings] = usePersistedState<Booking[]>('skybook_v2_bookings', INITIAL_BOOKINGS);
+  const [passengers, setPassengers] = usePersistedState<Passenger[]>('skybook_v2_passengers', INITIAL_PASSENGERS);
+  const [payments, setPayments] = usePersistedState<Payment[]>('skybook_v2_payments', INITIAL_PAYMENTS);
   const [refundPolicies] = useState<RefundPolicy[]>(INITIAL_REFUND_POLICIES);
-  const [audits, setAudits] = useState<BookingAudit[]>(INITIAL_AUDITS);
+  const [audits, setAudits] = usePersistedState<BookingAudit[]>('skybook_v2_audits', INITIAL_AUDITS);
+
+  // Ensure the fixed admin account always exists and cannot be overwritten by stale local storage
+  useEffect(() => {
+    const fixedAdmin = INITIAL_USERS[0];
+    setUsers((prev) => {
+      const others = prev.filter(
+        (u) => u.email.toLowerCase() !== FIXED_ADMIN_EMAIL && u.role !== 'admin'
+      );
+      const existingAdmin = prev.find((u) => u.email.toLowerCase() === FIXED_ADMIN_EMAIL);
+      if (
+        existingAdmin &&
+        existingAdmin.password_hash === fixedAdmin.password_hash &&
+        existingAdmin.role === 'admin' &&
+        others.length === prev.length - 1
+      ) {
+        return prev;
+      }
+      return [fixedAdmin, ...others];
+    });
+  }, [setUsers]);
 
   // Modals
   const [authModalOpen, setAuthModalOpen] = useState(false);
