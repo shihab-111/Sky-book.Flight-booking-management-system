@@ -1,12 +1,16 @@
 <?php
-// seat_select.php — MySQL Seat Selection & Transactional Booking (FOR UPDATE Row Lock)
+// seat_select.php — MySQL Seat Selection & Transactional Booking (Stored Function + FOR UPDATE Lock)
 require_once __DIR__ . '/config/db.php';
 
 $flightId = (int)($_GET['flight_id'] ?? 0);
 $stmt = $pdo->prepare("
   SELECT f.*, al.name AS airline_name, ac.model AS aircraft_model,
          o.iata_code AS orig, o.city AS orig_city,
-         d.iata_code AS dest, d.city AS dest_city
+         d.iata_code AS dest, d.city AS dest_city,
+         fn_calculate_seat_fare(f.base_price, 'Economy')  AS economy_fare,
+         fn_calculate_seat_fare(f.base_price, 'Business') AS business_fare,
+         fn_calculate_seat_fare(f.base_price, 'First')    AS first_fare,
+         fn_flight_occupancy_pct(f.flight_id)             AS occupancy_pct
   FROM Flight f
   JOIN Airline al  ON f.airline_id = al.airline_id
   JOIN Aircraft ac ON f.aircraft_id = ac.aircraft_id
@@ -58,10 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException('This seat was already booked. Please choose another open seat.');
             }
 
-            $mult   = $seat['class'] === 'First' ? 3.1 : ($seat['class'] === 'Business' ? 1.85 : 1.0);
-            $amount = round((float)$flight['base_price'] * $mult, 2);
+            // Use database function fn_calculate_seat_fare() to determine exact fare
+            $fareStmt = $pdo->prepare("SELECT fn_calculate_seat_fare(?, ?)");
+            $fareStmt->execute([(float)$flight['base_price'], $seat['class']]);
+            $amount = (float)$fareStmt->fetchColumn();
 
-            // Insert PENDING booking first, then confirm so trg_booking_status_audit logs PENDING -> CONFIRMED
+            // Insert PENDING (fires trg_booking_created_audit), then UPDATE to CONFIRMED (fires trg_booking_status_audit)
             $insBooking = $pdo->prepare("
               INSERT INTO Booking (booking_date, status, total_amount, user_id, flight_id)
               VALUES (NOW(), 'PENDING', ?, ?, ?)
@@ -116,17 +122,19 @@ include __DIR__ . '/includes/header.php';
     <h1><?= e($flight['flight_no']) ?> · <?= e($flight['orig']) ?> → <?= e($flight['dest']) ?></h1>
     <p class="muted">
       <?= e($flight['airline_name']) ?> · <?= e($flight['aircraft_model']) ?> ·
-      Departure <?= date('M d, Y H:i', strtotime($flight['departure_time'])) ?>
+      Departure <?= date('M d, Y H:i', strtotime($flight['departure_time'])) ?> ·
+      Occupancy <?= number_format((float)$flight['occupancy_pct'], 0) ?>%
     </p>
 
     <?php if ($error): ?>
       <div class="alert-error"><?= e($error) ?></div>
     <?php endif; ?>
 
+    <?php $loginRedirect = urlencode('seat_select.php?flight_id=' . $flightId); ?>
     <?php if (!current_user()): ?>
       <div class="card" style="margin: 16px 0; border-color: #FDE68A; background: #FFFBEB; color: #92400E;">
-        Please <a href="login.php" style="font-weight: 700; color: #92400E;">sign in</a> or
-        <a href="register.php" style="font-weight: 700; color: #92400E;">create an account</a> before confirming your booking.
+        Please <a href="login.php?redirect=<?= e($loginRedirect) ?>" style="font-weight: 700; color: #92400E;">sign in</a> or
+        <a href="register.php?redirect=<?= e($loginRedirect) ?>" style="font-weight: 700; color: #92400E;">register first</a> before booking your seat.
       </div>
     <?php endif; ?>
 
@@ -136,9 +144,9 @@ include __DIR__ . '/includes/header.php';
       <div class="card">
         <h2>1. Choose an Open Seat</h2>
         <p class="muted">
-          Economy: Tk <?= number_format((float)$flight['base_price'], 0) ?> ·
-          Business: Tk <?= number_format(round((float)$flight['base_price'] * 1.85), 0) ?> ·
-          First: Tk <?= number_format(round((float)$flight['base_price'] * 3.1), 0) ?>
+          Economy: Tk <?= number_format((float)$flight['economy_fare'], 0) ?> ·
+          Business: Tk <?= number_format((float)$flight['business_fare'], 0) ?> ·
+          First: Tk <?= number_format((float)$flight['first_fare'], 0) ?>
         </p>
 
         <div class="seat-grid">
@@ -181,7 +189,12 @@ include __DIR__ . '/includes/header.php';
           </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Confirm Booking & Pay</button>
+        <?php if (current_user()): ?>
+          <button type="submit" class="btn btn-primary">Confirm Booking & Pay</button>
+        <?php else: ?>
+          <a href="login.php?redirect=<?= e($loginRedirect) ?>" class="btn btn-primary">Sign In to Book Seat</a>
+          <a href="register.php?redirect=<?= e($loginRedirect) ?>" class="btn btn-outline">New Customer? Register First</a>
+        <?php endif; ?>
 
         <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px;">
           <p class="muted" style="margin:0 0 6px;font-weight:600;">Cancellation Refund Policy</p>

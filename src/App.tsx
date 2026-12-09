@@ -41,7 +41,7 @@ export default function App() {
 
   // Relational tables in reactive state (mirroring SkyBook 3NF ERD)
   const [users, setUsers] = useState<User[]>(INITIAL_USERS);
-  const [currentUser, setCurrentUser] = useState<User | null>(INITIAL_USERS[0]);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [airlines, setAirlines] = useState<Airline[]>(INITIAL_AIRLINES);
   const [airports, setAirports] = useState<Airport[]>(INITIAL_AIRPORTS);
   const [aircraft, setAircraft] = useState<Aircraft[]>(INITIAL_AIRCRAFT);
@@ -55,6 +55,12 @@ export default function App() {
 
   // Modals
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authAdminOnly, setAuthAdminOnly] = useState(false);
+  const [pendingAdminNav, setPendingAdminNav] = useState(false);
+  const [pendingBookingFlight, setPendingBookingFlight] = useState<{
+    flight: Flight;
+    preferredClass: SeatClass | 'All';
+  } | null>(null);
   const [activeBookingFlight, setActiveBookingFlight] = useState<{
     flight: Flight;
     preferredClass: SeatClass | 'All';
@@ -65,12 +71,20 @@ export default function App() {
   const aircraftMap = useMemo(() => new Map(aircraft.map((a) => [a.aircraft_id, a])), [aircraft]);
 
   // Auth handlers
-  const handleRegister = (draft: Omit<User, 'user_id' | 'password_hash'>): User => {
+  const handleRegister = (draft: {
+    full_name: string;
+    email: string;
+    phone: string;
+    password: string;
+  }): User => {
     const nextId = Math.max(0, ...users.map((u) => u.user_id)) + 1;
     const created: User = {
-      ...draft,
       user_id: nextId,
-      password_hash: `$2y$10$registered_${nextId}`,
+      full_name: draft.full_name,
+      email: draft.email,
+      phone: draft.phone,
+      role: 'customer',
+      password_hash: draft.password,
     };
     setUsers((prev) => [...prev, created]);
     return created;
@@ -178,6 +192,24 @@ export default function App() {
     ]);
   };
 
+  const handleUpdatePassenger = (
+    passengerId: number,
+    updates: { full_name: string; passport_no: string; date_of_birth: string }
+  ) => {
+    setPassengers((prev) =>
+      prev.map((p) => (p.passenger_id === passengerId ? { ...p, ...updates } : p))
+    );
+  };
+
+  const handleDeleteCancelledBooking = (bookingId: number) => {
+    const target = bookings.find((b) => b.booking_id === bookingId);
+    if (!target || target.status !== 'CANCELLED') return;
+    setBookings((prev) => prev.filter((b) => b.booking_id !== bookingId));
+    setPassengers((prev) => prev.filter((p) => p.booking_id !== bookingId));
+    setPayments((prev) => prev.filter((p) => p.booking_id !== bookingId));
+    setAudits((prev) => prev.filter((a) => a.booking_id !== bookingId));
+  };
+
   // Admin CRUD handlers
   const handleSaveFlight = (draft: Omit<Flight, 'flight_id'>, editingId?: number) => {
     if (editingId) {
@@ -265,7 +297,10 @@ export default function App() {
         activeView={activeView}
         onNavigate={setActiveView}
         currentUser={currentUser}
-        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenAuth={() => {
+          setAuthAdminOnly(activeView === 'admin');
+          setAuthModalOpen(true);
+        }}
       />
 
       <main className="flex-1">
@@ -276,9 +311,15 @@ export default function App() {
             airports={airports}
             aircraft={aircraft}
             seats={seats}
-            onSelectFlight={(flight, preferredClass) =>
-              setActiveBookingFlight({ flight, preferredClass })
-            }
+            onSelectFlight={(flight, preferredClass) => {
+              if (!currentUser) {
+                setPendingBookingFlight({ flight, preferredClass });
+                setAuthAdminOnly(false);
+                setAuthModalOpen(true);
+                return;
+              }
+              setActiveBookingFlight({ flight, preferredClass });
+            }}
           />
         )}
 
@@ -294,8 +335,13 @@ export default function App() {
             users={users}
             refundPolicies={refundPolicies}
             currentUser={currentUser}
-            onOpenAuth={() => setAuthModalOpen(true)}
+            onOpenAuth={() => {
+              setAuthAdminOnly(false);
+              setAuthModalOpen(true);
+            }}
             onCancelBooking={handleCancelBooking}
+            onUpdatePassenger={handleUpdatePassenger}
+            onDeleteCancelledBooking={handleDeleteCancelledBooking}
             onBrowseFlights={() => setActiveView('flights')}
           />
         )}
@@ -303,18 +349,23 @@ export default function App() {
         {activeView === 'admin' && (
           <AdminConsoleView
             currentUser={currentUser}
-            onSwitchToAdmin={() => {
-              const adminUser = users.find((u) => u.role === 'admin');
-              if (adminUser) setCurrentUser(adminUser);
+            onOpenAuth={() => {
+              setAuthAdminOnly(true);
+              setAuthModalOpen(true);
             }}
+            users={users}
             flights={flights}
             airlines={airlines}
             airports={airports}
             aircraft={aircraft}
             seats={seats}
             bookings={bookings}
+            passengers={passengers}
+            payments={payments}
             audits={audits}
             refundPolicies={refundPolicies}
+            onCancelBooking={handleCancelBooking}
+            onDeleteCancelledBooking={handleDeleteCancelledBooking}
             onSaveFlight={handleSaveFlight}
             onDeleteFlight={handleDeleteFlight}
             onSaveAirline={handleSaveAirline}
@@ -329,28 +380,22 @@ export default function App() {
 
       <footer className="bg-white border-t border-slate-200 mt-12">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>SkyBook Flight Ticket Booking System · North South University · CSE 311L Group 06</p>
+          <p>SkyBook Flight Ticket Booking System</p>
           <div className="flex items-center gap-5">
             <button
               type="button"
-              onClick={() => setActiveView('flights')}
-              className="hover:text-slate-900 transition-colors cursor-pointer"
+              onClick={() => {
+                if (currentUser?.role === 'admin') {
+                  setActiveView('admin');
+                  return;
+                }
+                setPendingAdminNav(true);
+                setAuthAdminOnly(true);
+                setAuthModalOpen(true);
+              }}
+              className="hover:text-slate-900 font-medium transition-colors cursor-pointer"
             >
-              Search Flights
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('bookings')}
-              className="hover:text-slate-900 transition-colors cursor-pointer"
-            >
-              My Bookings
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('admin')}
-              className="hover:text-slate-900 transition-colors cursor-pointer"
-            >
-              Admin
+              {currentUser?.role === 'admin' ? 'Admin Dashboard' : 'Admin Login'}
             </button>
           </div>
         </div>
@@ -375,12 +420,34 @@ export default function App() {
 
       <AuthModal
         isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
+        adminOnly={authAdminOnly}
+        onClose={() => {
+          setAuthModalOpen(false);
+          setAuthAdminOnly(false);
+          setPendingAdminNav(false);
+          setPendingBookingFlight(null);
+        }}
         currentUser={currentUser}
         users={users}
-        onLogin={setCurrentUser}
+        onLogin={(user) => {
+          setCurrentUser(user);
+          if (pendingAdminNav && user.role === 'admin') {
+            setActiveView('admin');
+            setPendingAdminNav(false);
+          } else if (pendingBookingFlight) {
+            setActiveBookingFlight(pendingBookingFlight);
+            setPendingBookingFlight(null);
+          }
+        }}
         onRegister={handleRegister}
-        onLogout={() => setCurrentUser(null)}
+        onLogout={() => {
+          setCurrentUser(null);
+          setActiveBookingFlight(null);
+          setPendingBookingFlight(null);
+          if (activeView === 'admin') {
+            setActiveView('flights');
+          }
+        }}
       />
     </div>
   );

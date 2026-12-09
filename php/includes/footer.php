@@ -1,12 +1,14 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <p>SkyBook Flight Ticket Booking System · CSE 311L Group 06</p>
+      <p>SkyBook Flight Ticket Booking System</p>
       <div class="footer-links">
-        <a href="index.php">Flights</a>
-        <a href="my_bookings.php">My Bookings</a>
-        <a href="admin.php">Admin</a>
-        <a href="login.php">Sign In</a>
+        <?php $footerUser = current_user(); ?>
+        <?php if ($footerUser && ($footerUser['role'] ?? '') === 'admin' && strtolower((string)($footerUser['email'] ?? '')) === 'admin@skybook.com'): ?>
+          <a href="admin.php">Admin Dashboard</a>
+        <?php else: ?>
+          <a href="login.php?redirect=admin.php">Admin Login</a>
+        <?php endif; ?>
       </div>
     </div>
   </footer>

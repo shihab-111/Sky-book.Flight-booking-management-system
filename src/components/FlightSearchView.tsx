@@ -22,11 +22,15 @@ export function FlightSearchView({
   seats,
   onSelectFlight,
 }: FlightSearchViewProps) {
+  const [keyword, setKeyword] = useState<string>('');
   const [originId, setOriginId] = useState<string>('');
   const [destId, setDestId] = useState<string>('');
   const [departureDate, setDepartureDate] = useState<string>('');
   const [travelClass, setTravelClass] = useState<SeatClass | 'All'>('All');
+  const [page, setPage] = useState<number>(1);
   const [bannerError, setBannerError] = useState(false);
+
+  const perPage = 4;
 
   const airlineMap = useMemo(() => new Map(airlines.map((a) => [a.airline_id, a])), [airlines]);
   const airportMap = useMemo(() => new Map(airports.map((a) => [a.airport_id, a])), [airports]);
@@ -43,6 +47,7 @@ export function FlightSearchView({
   }, [seats]);
 
   const filteredFlights = useMemo(() => {
+    const q = keyword.trim().toLowerCase();
     return flights
       .map((flight) => {
         const flightSeats = seatsByFlight.get(flight.flight_id) ?? [];
@@ -65,6 +70,10 @@ export function FlightSearchView({
         };
       })
       .filter((item) => {
+        if (q) {
+          const hay = `${item.flight.flight_no} ${item.airline?.name ?? ''} ${item.origin?.city ?? ''} ${item.origin?.iata_code ?? ''} ${item.dest?.city ?? ''} ${item.dest?.iata_code ?? ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         if (originId && String(item.flight.origin_id) !== originId) return false;
         if (destId && String(item.flight.dest_id) !== destId) return false;
         if (departureDate && !item.flight.departure_time.startsWith(departureDate)) return false;
@@ -74,19 +83,29 @@ export function FlightSearchView({
         (a, b) =>
           new Date(a.flight.departure_time).getTime() - new Date(b.flight.departure_time).getTime()
       );
-  }, [flights, seatsByFlight, travelClass, airlineMap, airportMap, aircraftMap, originId, destId, departureDate]);
+  }, [flights, seatsByFlight, travelClass, airlineMap, airportMap, aircraftMap, keyword, originId, destId, departureDate]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredFlights.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const paginatedFlights = useMemo(() => {
+    const start = (safePage - 1) * perPage;
+    return filteredFlights.slice(start, start + perPage);
+  }, [filteredFlights, safePage]);
 
   const handleSwap = () => {
     const prev = originId;
     setOriginId(destId);
     setDestId(prev);
+    setPage(1);
   };
 
   const resetFilters = () => {
+    setKeyword('');
     setOriginId('');
     setDestId('');
     setDepartureDate('');
     setTravelClass('All');
+    setPage(1);
   };
 
   return (
@@ -126,18 +145,38 @@ export function FlightSearchView({
         </div>
       </section>
 
-      {/* From / To / Date / Class Search Section positioned cleanly below the banner */}
+      {/* Keyword + From / To / Date / Class Search Section positioned cleanly below the banner */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 -mt-12 sm:-mt-14">
         <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <div className="md:col-span-3 space-y-1.5">
+              <label htmlFor="search-keyword" className="block text-xs font-medium text-slate-600">
+                Search (Flight / Airline / City)
+              </label>
+              <input
+                id="search-keyword"
+                type="search"
+                value={keyword}
+                onChange={(e) => {
+                  setKeyword(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="e.g. BG 347, Emirates, Dubai"
+                className="w-full h-11 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
+              />
+            </div>
+
+            <div className="md:col-span-2 space-y-1.5">
               <label htmlFor="search-origin" className="block text-xs font-medium text-slate-600">
                 From
               </label>
               <select
                 id="search-origin"
                 value={originId}
-                onChange={(e) => setOriginId(e.target.value)}
+                onChange={(e) => {
+                  setOriginId(e.target.value);
+                  setPage(1);
+                }}
                 className="w-full h-11 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
               >
                 <option value="">All Origins</option>
@@ -160,14 +199,17 @@ export function FlightSearchView({
               </button>
             </div>
 
-            <div className="md:col-span-3 space-y-1.5">
+            <div className="md:col-span-2 space-y-1.5">
               <label htmlFor="search-dest" className="block text-xs font-medium text-slate-600">
                 To
               </label>
               <select
                 id="search-dest"
                 value={destId}
-                onChange={(e) => setDestId(e.target.value)}
+                onChange={(e) => {
+                  setDestId(e.target.value);
+                  setPage(1);
+                }}
                 className="w-full h-11 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
               >
                 <option value="">All Destinations</option>
@@ -187,22 +229,28 @@ export function FlightSearchView({
                 id="search-date"
                 type="date"
                 value={departureDate}
-                onChange={(e) => setDepartureDate(e.target.value)}
+                onChange={(e) => {
+                  setDepartureDate(e.target.value);
+                  setPage(1);
+                }}
                 className="w-full h-11 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-[#1D4ED8]"
               />
             </div>
 
-            <div className="md:col-span-2 space-y-1.5">
+            <div className="md:col-span-1 space-y-1.5">
               <label htmlFor="search-class" className="block text-xs font-medium text-slate-600">
                 Class
               </label>
               <select
                 id="search-class"
                 value={travelClass}
-                onChange={(e) => setTravelClass(e.target.value as SeatClass | 'All')}
-                className="w-full h-11 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
+                onChange={(e) => {
+                  setTravelClass(e.target.value as SeatClass | 'All');
+                  setPage(1);
+                }}
+                className="w-full h-11 px-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
               >
-                <option value="All">All Classes</option>
+                <option value="All">All</option>
                 <option value="Economy">Economy</option>
                 <option value="Business">Business</option>
                 <option value="First">First</option>
@@ -227,7 +275,7 @@ export function FlightSearchView({
         <div className="flex items-baseline justify-between gap-4 mb-5">
           <h2 className="font-display text-xl font-bold text-slate-900">Available Flights</h2>
           <span className="text-sm text-slate-500 font-mono tabular-nums">
-            {filteredFlights.length} {filteredFlights.length === 1 ? 'flight' : 'flights'}
+            {filteredFlights.length} {filteredFlights.length === 1 ? 'flight' : 'flights'} · Page {safePage} of {totalPages}
           </span>
         </div>
 
@@ -245,8 +293,9 @@ export function FlightSearchView({
             </button>
           </div>
         ) : (
-          <div className="space-y-3">
-            {filteredFlights.map(({ flight, airline, origin, dest, plane, openCount, displayPrice }) => {
+          <>
+            <div className="space-y-3">
+              {paginatedFlights.map(({ flight, airline, origin, dest, plane, openCount, displayPrice }) => {
               const dep = formatDateTime(flight.departure_time);
               const arr = formatDateTime(flight.arrival_time);
               const duration = formatDuration(flight.departure_time, flight.arrival_time);
@@ -310,7 +359,45 @@ export function FlightSearchView({
                 </article>
               );
             })}
-          </div>
+            </div>
+
+            {totalPages > 1 && (
+              <nav className="mt-6 flex items-center gap-1.5 flex-wrap" aria-label="Flights pagination">
+                {safePage > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setPage(safePage - 1)}
+                    className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  >
+                    Previous
+                  </button>
+                )}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setPage(p)}
+                    className={`min-w-9 h-9 px-3 rounded-lg border text-sm font-medium cursor-pointer ${
+                      p === safePage
+                        ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white font-semibold'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                ))}
+                {safePage < totalPages && (
+                  <button
+                    type="button"
+                    onClick={() => setPage(safePage + 1)}
+                    className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  >
+                    Next
+                  </button>
+                )}
+              </nav>
+            )}
+          </>
         )}
       </section>
     </div>

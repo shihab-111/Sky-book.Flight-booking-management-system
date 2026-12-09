@@ -115,30 +115,17 @@ export function resolveRefundPolicy(
   return { hoursBefore, policy: matched };
 }
 
+export const FIXED_ADMIN_EMAIL = 'admin@skybook.com';
+export const FIXED_ADMIN_PASSWORD = 'admin123';
+
 export const INITIAL_USERS: User[] = [
   {
     user_id: 1,
-    full_name: 'MD Shihab Ahmmed',
-    email: 'shihab@skybook.com',
-    password_hash: '$2y$10$demo_customer_hash_shihab',
-    phone: '+880 1711-221810',
-    role: 'customer',
-  },
-  {
-    user_id: 2,
-    full_name: 'Jobayer Mazhar Labib',
-    email: 'admin@skybook.com',
-    password_hash: '$2y$10$demo_admin_hash_labib',
+    full_name: 'SkyBook Administrator',
+    email: FIXED_ADMIN_EMAIL,
+    password_hash: FIXED_ADMIN_PASSWORD,
     phone: '+880 1812-495042',
     role: 'admin',
-  },
-  {
-    user_id: 3,
-    full_name: 'Md. Shahnur Rahman Chowdhury',
-    email: 'shahnur@skybook.com',
-    password_hash: '$2y$10$demo_customer_hash_shahnur',
-    phone: '+880 1922-494642',
-    role: 'customer',
   },
 ];
 
@@ -185,9 +172,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 1,
     origin_id: 1, // DAC
     dest_id: 4, // DXB
-    departure_time: '2026-11-24T08:30:00',
-    arrival_time: '2026-11-24T13:15:00',
-    base_price: 420,
+    departure_time: '2026-12-18T08:30:00',
+    arrival_time: '2026-12-18T13:15:00',
+    base_price: 45500,
   },
   {
     flight_id: 102,
@@ -196,9 +183,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 3,
     origin_id: 1, // DAC
     dest_id: 4, // DXB
-    departure_time: '2026-11-24T19:40:00',
-    arrival_time: '2026-11-25T00:10:00',
-    base_price: 510,
+    departure_time: '2026-12-18T19:40:00',
+    arrival_time: '2026-12-19T00:10:00',
+    base_price: 54000,
   },
   {
     flight_id: 103,
@@ -207,9 +194,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 4,
     origin_id: 1, // DAC
     dest_id: 5, // SIN
-    departure_time: '2026-11-25T23:55:00',
-    arrival_time: '2026-11-26T06:05:00',
-    base_price: 460,
+    departure_time: '2026-12-19T23:55:00',
+    arrival_time: '2026-12-20T06:05:00',
+    base_price: 49500,
   },
   {
     flight_id: 104,
@@ -218,9 +205,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 2,
     origin_id: 1, // DAC
     dest_id: 3, // CXB
-    departure_time: '2026-11-24T09:15:00',
-    arrival_time: '2026-11-24T10:20:00',
-    base_price: 78,
+    departure_time: '2026-12-18T09:15:00',
+    arrival_time: '2026-12-18T10:20:00',
+    base_price: 6500,
   },
   {
     flight_id: 105,
@@ -229,9 +216,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 5,
     origin_id: 1, // DAC
     dest_id: 6, // DOH
-    departure_time: '2026-11-26T04:15:00',
-    arrival_time: '2026-11-26T09:30:00',
-    base_price: 485,
+    departure_time: '2026-12-20T04:15:00',
+    arrival_time: '2026-12-20T09:30:00',
+    base_price: 51500,
   },
   {
     flight_id: 106,
@@ -240,9 +227,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 1,
     origin_id: 1, // DAC
     dest_id: 7, // LHR
-    departure_time: '2026-11-27T11:00:00',
-    arrival_time: '2026-11-27T21:40:00',
-    base_price: 790,
+    departure_time: '2026-12-21T11:00:00',
+    arrival_time: '2026-12-21T21:40:00',
+    base_price: 86000,
   },
   {
     flight_id: 107,
@@ -251,9 +238,9 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 2,
     origin_id: 1, // DAC
     dest_id: 8, // BKK
-    departure_time: '2026-11-25T10:30:00',
-    arrival_time: '2026-11-25T13:55:00',
-    base_price: 265,
+    departure_time: '2026-12-19T10:30:00',
+    arrival_time: '2026-12-19T13:55:00',
+    base_price: 28500,
   },
   {
     flight_id: 108,
@@ -262,9 +249,31 @@ export const INITIAL_FLIGHTS: Flight[] = [
     aircraft_id: 6,
     origin_id: 1, // DAC
     dest_id: 2, // CGP
-    departure_time: '2026-11-24T14:20:00',
-    arrival_time: '2026-11-24T15:10:00',
-    base_price: 62,
+    departure_time: '2026-12-18T14:20:00',
+    arrival_time: '2026-12-18T15:10:00',
+    base_price: 5200,
+  },
+  {
+    flight_id: 109,
+    flight_no: 'EK 585',
+    airline_id: 3,
+    aircraft_id: 3,
+    origin_id: 2, // CGP
+    dest_id: 4, // DXB
+    departure_time: '2026-12-22T21:10:00',
+    arrival_time: '2026-12-23T01:45:00',
+    base_price: 52500,
+  },
+  {
+    flight_id: 110,
+    flight_no: 'QR 641',
+    airline_id: 5,
+    aircraft_id: 5,
+    origin_id: 1, // DAC
+    dest_id: 6, // DOH
+    departure_time: '2026-12-23T16:00:00',
+    arrival_time: '2026-12-23T21:15:00',
+    base_price: 53000,
   },
 ];
 
@@ -278,6 +287,8 @@ const PREBOOKED_BY_FLIGHT: Record<number, string[]> = {
   106: ['1A', '1F', '2C', '3A', '3D', '4A', '4C', '5D', '6A', '6B', '6F', '7A', '7D', '8C', '8D', '9A', '9E', '10B'],
   107: ['3C', '6A', '6D', '7E', '8A', '8F', '9C'],
   108: ['6A', '6B', '7C', '7D', '8A', '9B'],
+  109: ['6A', '6C', '7B'],
+  110: ['3A', '6D', '7E'],
 };
 
 export function buildInitialSeats(): Seat[] {
@@ -307,40 +318,40 @@ export const INITIAL_BOOKINGS: Booking[] = [
     booking_id: 5001,
     booking_date: '2026-11-12T10:15:00',
     status: 'CONFIRMED',
-    total_amount: 1197,
-    user_id: 1,
+    total_amount: 129675,
+    user_id: 0,
     flight_id: 101,
   },
   {
     booking_id: 5002,
     booking_date: '2026-11-15T14:42:00',
     status: 'CONFIRMED',
-    total_amount: 920,
-    user_id: 1,
+    total_amount: 99000,
+    user_id: 0,
     flight_id: 103,
   },
   {
     booking_id: 5003,
     booking_date: '2026-11-16T09:20:00',
     status: 'CONFIRMED',
-    total_amount: 2449,
-    user_id: 3,
+    total_amount: 266600,
+    user_id: 0,
     flight_id: 106,
   },
   {
     booking_id: 5004,
     booking_date: '2026-11-17T18:05:00',
     status: 'CANCELLED',
-    total_amount: 510,
-    user_id: 3,
+    total_amount: 54000,
+    user_id: 0,
     flight_id: 102,
   },
   {
     booking_id: 5005,
     booking_date: '2026-11-18T11:30:00',
     status: 'CONFIRMED',
-    total_amount: 234,
-    user_id: 1,
+    total_amount: 19500,
+    user_id: 0,
     flight_id: 104,
   },
 ];
@@ -424,7 +435,7 @@ export const INITIAL_PAYMENTS: Payment[] = [
   {
     payment_id: 9001,
     method: 'Card',
-    amount: 1197,
+    amount: 129675,
     payment_status: 'PAID',
     paid_at: '2026-11-12T10:16:12',
     booking_id: 5001,
@@ -433,7 +444,7 @@ export const INITIAL_PAYMENTS: Payment[] = [
   {
     payment_id: 9002,
     method: 'bKash',
-    amount: 920,
+    amount: 99000,
     payment_status: 'PAID',
     paid_at: '2026-11-15T14:43:05',
     booking_id: 5002,
@@ -442,7 +453,7 @@ export const INITIAL_PAYMENTS: Payment[] = [
   {
     payment_id: 9003,
     method: 'Bank Transfer',
-    amount: 2449,
+    amount: 266600,
     payment_status: 'PAID',
     paid_at: '2026-11-16T09:22:40',
     booking_id: 5003,
@@ -451,17 +462,17 @@ export const INITIAL_PAYMENTS: Payment[] = [
   {
     payment_id: 9004,
     method: 'Card',
-    amount: 510,
+    amount: 54000,
     payment_status: 'REFUNDED',
     paid_at: '2026-11-17T18:06:15',
     booking_id: 5004,
     policy_id: 1,
-    refunded_amount: 459,
+    refunded_amount: 48600,
   },
   {
     payment_id: 9005,
     method: 'Nagad',
-    amount: 234,
+    amount: 19500,
     payment_status: 'PAID',
     paid_at: '2026-11-18T11:31:02',
     booking_id: 5005,

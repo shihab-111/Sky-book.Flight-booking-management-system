@@ -12,7 +12,6 @@ interface NavbarProps {
 const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'flights', label: 'Flights' },
   { id: 'bookings', label: 'My Bookings' },
-  { id: 'admin', label: 'Admin' },
 ];
 
 export function Navbar({ activeView, onNavigate, currentUser, onOpenAuth }: NavbarProps) {

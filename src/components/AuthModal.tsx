@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { User, UserRole } from '../types/skybook';
+import { User } from '../types/skybook';
+import { FIXED_ADMIN_EMAIL } from '../data/seedData';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -8,8 +9,14 @@ interface AuthModalProps {
   currentUser: User | null;
   users: User[];
   onLogin: (user: User) => void;
-  onRegister: (user: Omit<User, 'user_id' | 'password_hash'>) => User;
+  onRegister: (user: {
+    full_name: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) => User;
   onLogout: () => void;
+  adminOnly?: boolean;
 }
 
 export function AuthModal({
@@ -20,29 +27,39 @@ export function AuthModal({
   onLogin,
   onRegister,
   onLogout,
+  adminOnly = false,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [email, setEmail] = useState('shihab@skybook.com');
-  const [password, setPassword] = useState('skybook123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [role, setRole] = useState<UserRole>('customer');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   if (!isOpen) return null;
+
+  const activeMode = adminOnly ? 'login' : mode;
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const matched = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-    if (!matched) {
-      setError('No account found with this email address.');
+    setNotice('');
+    const normalizedEmail = email.trim().toLowerCase();
+    const matched = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+    if (!matched || matched.password_hash !== password) {
+      setError(
+        adminOnly
+          ? 'Invalid administrator email or password.'
+          : 'Invalid email or password. New customers must register first.'
+      );
       return;
     }
-    if (password.trim().length < 4) {
-      setError('Please enter your password (minimum 4 characters).');
+    if (adminOnly && (matched.role !== 'admin' || matched.email.toLowerCase() !== FIXED_ADMIN_EMAIL)) {
+      setError('Only the fixed administrator account can sign in here.');
       return;
     }
+    setPassword('');
     onLogin(matched);
     onClose();
   };
@@ -50,29 +67,32 @@ export function AuthModal({
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (!fullName.trim() || !email.trim() || !phone.trim() || password.length < 4) {
-      setError('Please complete all fields with a valid password.');
+    setNotice('');
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!fullName.trim() || !normalizedEmail || !phone.trim() || password.length < 6) {
+      setError('Please enter your full name, email, phone, and a password (at least 6 characters).');
       return;
     }
-    if (users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
-      setError('An account with this email already exists.');
+    if (normalizedEmail === FIXED_ADMIN_EMAIL) {
+      setError('This email is reserved for the fixed administrator account.');
       return;
     }
-    const created = onRegister({
+    if (users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
+      setError('An account with this email already exists. Please sign in.');
+      return;
+    }
+    onRegister({
       full_name: fullName.trim(),
-      email: email.trim().toLowerCase(),
+      email: normalizedEmail,
       phone: phone.trim(),
-      role,
+      password,
     });
-    onLogin(created);
-    onClose();
-  };
-
-  const quickFill = (targetEmail: string) => {
+    setFullName('');
+    setPhone('');
+    setPassword('');
+    setEmail(normalizedEmail);
     setMode('login');
-    setEmail(targetEmail);
-    setPassword('skybook123');
-    setError('');
+    setNotice('Account created! Now sign in with your email and password to book seats.');
   };
 
   return (
@@ -85,7 +105,13 @@ export function AuthModal({
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <h2 id="auth-modal-title" className="font-display text-lg font-bold text-slate-900">
-            {currentUser ? 'Account & Session' : mode === 'login' ? 'Sign in to SkyBook' : 'Create SkyBook Account'}
+            {currentUser
+              ? 'Account & Session'
+              : adminOnly
+              ? 'Administrator Sign In'
+              : activeMode === 'login'
+              ? 'Sign in to SkyBook'
+              : 'Create Customer Account'}
           </h2>
           <button
             type="button"
@@ -98,7 +124,7 @@ export function AuthModal({
         </div>
 
         <div className="p-6">
-          {currentUser ? (
+          {currentUser && (!adminOnly || currentUser.role === 'admin') ? (
             <div className="space-y-6">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-slate-500">Signed in as</p>
@@ -109,36 +135,6 @@ export function AuthModal({
                   <span>{currentUser.phone}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-medium text-slate-900 capitalize">{currentUser.role}</span>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-200 space-y-3">
-                <p className="text-xs font-medium text-slate-500">Switch Demo Role</p>
-                <div className="grid grid-cols-1 gap-2">
-                  {users.map((u) => {
-                    const isCurrent = u.user_id === currentUser.user_id;
-                    return (
-                      <button
-                        key={u.user_id}
-                        type="button"
-                        onClick={() => {
-                          onLogin(u);
-                          onClose();
-                        }}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-left text-sm transition-colors cursor-pointer ${
-                          isCurrent
-                            ? 'border-[#1D4ED8] bg-[#1D4ED8]/5 text-slate-900 font-semibold'
-                            : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                        }`}
-                      >
-                        <div>
-                          <div>{u.full_name}</div>
-                          <div className="text-xs text-slate-500">{u.email}</div>
-                        </div>
-                        <span className="text-xs font-mono text-slate-600 capitalize">{u.role}</span>
-                      </button>
-                    );
-                  })}
                 </div>
               </div>
 
@@ -154,6 +150,10 @@ export function AuthModal({
                   type="button"
                   onClick={() => {
                     onLogout();
+                    setEmail('');
+                    setPassword('');
+                    setError('');
+                    setNotice('');
                     onClose();
                   }}
                   className="px-4 py-2 text-sm font-semibold text-red-700 border border-red-200 rounded-lg hover:bg-red-50 cursor-pointer"
@@ -162,35 +162,78 @@ export function AuthModal({
                 </button>
               </div>
             </div>
-          ) : (
+          ) : currentUser && adminOnly ? (
             <div className="space-y-5">
-              {/* Segmented mode selector */}
-              <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+              <p className="text-sm text-slate-600">
+                You are currently signed in as customer <span className="font-semibold text-slate-900">{currentUser.email}</span>. Sign out first to sign in with the fixed administrator account.
+              </p>
+              <div className="flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode('login');
-                    setError('');
-                  }}
-                  className={`py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
-                    mode === 'login' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  onClick={onClose}
+                  className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
-                  Sign In
+                  Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setMode('register');
+                    onLogout();
+                    setEmail('');
+                    setPassword('');
                     setError('');
+                    setNotice('');
                   }}
-                  className={`py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
-                    mode === 'register' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className="px-4 py-2 text-sm font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg cursor-pointer"
                 >
-                  Register
+                  Sign Out &amp; Continue
                 </button>
               </div>
+            </div>
+          ) : (
+            <div className="space-y-5">
+              {/* Segmented mode selector (hidden for Admin login) */}
+              {!adminOnly && (
+                <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setError('');
+                    }}
+                    className={`py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
+                      activeMode === 'login' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('register');
+                      setError('');
+                      setNotice('');
+                    }}
+                    className={`py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
+                      activeMode === 'register' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Register First
+                  </button>
+                </div>
+              )}
+
+              {adminOnly && (
+                <p className="text-xs text-slate-600">
+                  Sign in with the fixed administrator email and password.
+                </p>
+              )}
+
+              {notice && (
+                <div className="px-3.5 py-2.5 rounded-lg border border-emerald-200 bg-emerald-50 text-sm text-emerald-800">
+                  {notice}
+                </div>
+              )}
 
               {error && (
                 <div className="px-3.5 py-2.5 rounded-lg border border-red-200 bg-red-50 text-sm text-red-700">
@@ -198,7 +241,7 @@ export function AuthModal({
                 </div>
               )}
 
-              {mode === 'login' ? (
+              {activeMode === 'login' ? (
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <div className="space-y-1.5">
                     <label htmlFor="auth-email" className="block text-xs font-medium text-slate-600">
@@ -211,7 +254,7 @@ export function AuthModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
-                      placeholder="name@skybook.com"
+                      placeholder="you@example.com"
                     />
                   </div>
 
@@ -236,25 +279,23 @@ export function AuthModal({
                     Sign In
                   </button>
 
-                  <div className="pt-4 border-t border-slate-200 space-y-2">
-                    <p className="text-xs text-slate-500">Quick-fill demo accounts</p>
-                    <div className="grid grid-cols-2 gap-2">
+                  {!adminOnly && (
+                    <p className="text-xs text-slate-500 text-center">
+                      New customer?{' '}
                       <button
                         type="button"
-                        onClick={() => quickFill('shihab@skybook.com')}
-                        className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        onClick={() => {
+                          setMode('register');
+                          setError('');
+                          setNotice('');
+                        }}
+                        className="font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
                       >
-                        Customer Account
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => quickFill('admin@skybook.com')}
-                        className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-                      >
-                        Admin Account
-                      </button>
-                    </div>
-                  </div>
+                        Register first
+                      </button>{' '}
+                      before booking a seat.
+                    </p>
+                  )}
                 </form>
               ) : (
                 <form onSubmit={handleRegisterSubmit} className="space-y-4">
@@ -304,41 +345,26 @@ export function AuthModal({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                      <label htmlFor="reg-pass" className="block text-xs font-medium text-slate-600">
-                        Password
-                      </label>
-                      <input
-                        id="reg-pass"
-                        type="password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label htmlFor="reg-role" className="block text-xs font-medium text-slate-600">
-                        Account Role
-                      </label>
-                      <select
-                        id="reg-role"
-                        value={role}
-                        onChange={(e) => setRole(e.target.value as UserRole)}
-                        className="w-full h-11 px-3 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#1D4ED8]"
-                      >
-                        <option value="customer">Customer</option>
-                        <option value="admin">Administrator</option>
-                      </select>
-                    </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="reg-pass" className="block text-xs font-medium text-slate-600">
+                      Password (min 6 characters)
+                    </label>
+                    <input
+                      id="reg-pass"
+                      type="password"
+                      required
+                      minLength={6}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#1D4ED8]"
+                    />
                   </div>
 
                   <button
                     type="submit"
                     className="w-full py-2.5 px-4 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
-                    Create Account
+                    Create Customer Account
                   </button>
                 </form>
               )}

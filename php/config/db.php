@@ -43,8 +43,39 @@ try {
     exit;
 }
 
+// Ensure the fixed administrator account exists (email: admin@skybook.com, password: admin123)
+try {
+    $adminCheck = $pdo->prepare("SELECT user_id FROM User WHERE email = ? LIMIT 1");
+    $adminCheck->execute(['admin@skybook.com']);
+    if (!$adminCheck->fetch()) {
+        $adminInsert = $pdo->prepare("
+          INSERT INTO User (full_name, email, password_hash, phone, role)
+          VALUES (?, ?, ?, ?, 'admin')
+        ");
+        $adminInsert->execute([
+            'SkyBook Administrator',
+            'admin@skybook.com',
+            password_hash('admin123', PASSWORD_DEFAULT),
+            '+880 1812-495042',
+        ]);
+    }
+} catch (Throwable $ignored) {
+    // Table may not be imported yet; handled when sql/skybook.sql is imported
+}
+
 function e(?string $value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+function safe_redirect(?string $target, string $fallback = 'index.php'): string {
+    $target = trim((string)$target);
+    if ($target === '' || preg_match('/^(https?:|\/\/)/i', $target)) {
+        return $fallback;
+    }
+    if (preg_match('/^(index\.php|my_bookings\.php|admin\.php|seat_select\.php(\?flight_id=\d+)?)$/', $target)) {
+        return $target;
+    }
+    return $fallback;
 }
 
 function csrf_token(): string {
@@ -77,8 +108,12 @@ function require_login(): array {
 }
 
 function require_admin(): array {
-    $user = require_login();
-    if (($user['role'] ?? '') !== 'admin') {
+    $user = current_user();
+    if (!$user) {
+        header('Location: login.php?redirect=admin.php');
+        exit;
+    }
+    if (($user['role'] ?? '') !== 'admin' || strtolower((string)($user['email'] ?? '')) !== 'admin@skybook.com') {
         http_response_code(403);
         header('Location: index.php');
         exit;

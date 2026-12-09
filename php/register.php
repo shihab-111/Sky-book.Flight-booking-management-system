@@ -1,5 +1,5 @@
 <?php
-// register.php — MySQL Account Registration (with one-time initial Admin setup if no Admin exists)
+// register.php — Customer Account Registration (must register before signing in to book seats)
 require_once __DIR__ . '/config/db.php';
 
 if (current_user()) {
@@ -7,10 +7,9 @@ if (current_user()) {
     exit;
 }
 
-$adminCount = (int)$pdo->query("SELECT COUNT(*) FROM User WHERE role = 'admin'")->fetchColumn();
-$canClaimFirstAdmin = ($adminCount === 0);
+$redirect = safe_redirect($_GET['redirect'] ?? $_POST['redirect'] ?? '', '');
+$error    = '';
 
-$error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
 
@@ -18,37 +17,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = strtolower(trim($_POST['email'] ?? ''));
     $phone = trim($_POST['phone'] ?? '');
     $pass  = $_POST['password'] ?? '';
-    $wantAdmin = $canClaimFirstAdmin && isset($_POST['claim_admin']) && $_POST['claim_admin'] === '1';
 
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '' || strlen($pass) < 6) {
         $error = 'Please enter a valid name, email, phone, and password (at least 6 characters).';
+    } elseif ($email === 'admin@skybook.com') {
+        $error = 'This email is reserved for the fixed administrator account.';
     } else {
         try {
-            $pdo->beginTransaction();
-
-            // Re-check admin count inside transaction so first-admin claim is atomic
-            $role = 'customer';
-            if ($wantAdmin) {
-                $existingAdmins = (int)$pdo->query("SELECT COUNT(*) FROM User WHERE role = 'admin' FOR UPDATE")->fetchColumn();
-                if ($existingAdmins === 0) {
-                    $role = 'admin';
-                }
-            }
-
             $hash = password_hash($pass, PASSWORD_DEFAULT);
             $stmt = $pdo->prepare("
               INSERT INTO User (full_name, email, password_hash, phone, role)
-              VALUES (?, ?, ?, ?, ?)
+              VALUES (?, ?, ?, ?, 'customer')
             ");
-            $stmt->execute([$name, $email, $hash, $phone, $role]);
-            $pdo->commit();
+            $stmt->execute([$name, $email, $hash, $phone]);
 
-            header('Location: login.php?registered=1');
+            $qs = ['registered' => '1'];
+            if ($redirect !== '') {
+                $qs['redirect'] = $redirect;
+            }
+            header('Location: login.php?' . http_build_query($qs));
             exit;
         } catch (PDOException $ex) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
             $error = 'An account with this email already exists.';
         }
     }
@@ -61,8 +50,8 @@ include __DIR__ . '/includes/header.php';
 
 <section class="section">
   <div class="auth-card card">
-    <h1>Create Account</h1>
-    <p class="muted">Register your SkyBook account in MySQL.</p>
+    <h1>Create Customer Account</h1>
+    <p class="muted">Register first, then sign in with your email and password to book seats.</p>
 
     <?php if ($error): ?>
       <div class="alert-error"><?= e($error) ?></div>
@@ -70,6 +59,9 @@ include __DIR__ . '/includes/header.php';
 
     <form method="POST" class="form-stack">
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+      <?php if ($redirect !== ''): ?>
+        <input type="hidden" name="redirect" value="<?= e($redirect) ?>">
+      <?php endif; ?>
 
       <div class="field">
         <label for="full_name">Full Name</label>
@@ -88,18 +80,12 @@ include __DIR__ . '/includes/header.php';
         <input type="password" name="password" id="password" required minlength="6">
       </div>
 
-      <?php if ($canClaimFirstAdmin): ?>
-        <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:#334155;cursor:pointer;">
-          <input type="checkbox" name="claim_admin" value="1">
-          Register as initial Administrator (first-run setup)
-        </label>
-      <?php endif; ?>
-
       <button type="submit" class="btn btn-primary">Create Account</button>
     </form>
 
     <p class="muted" style="margin-top: 16px;">
-      Already have an account? <a href="login.php">Sign in</a>
+      Already have an account?
+      <a href="login.php<?= $redirect !== '' ? '?redirect=' . e(urlencode($redirect)) : '' ?>">Sign in</a>
     </p>
   </div>
 </section>

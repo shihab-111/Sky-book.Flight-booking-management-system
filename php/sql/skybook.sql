@@ -1,6 +1,6 @@
 -- ============================================================================
 -- SkyBook: Flight Ticket Booking System (MySQL / phpMyAdmin on XAMPP)
--- Normalized 3NF Schema (11 Tables) + Trigger + Stored Procedures + Seed Data
+-- Normalized 3NF Schema (11 Tables) + Triggers + Functions + Procedures + Seed Data
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS skybook_db
@@ -9,7 +9,6 @@ CREATE DATABASE IF NOT EXISTS skybook_db
 
 USE skybook_db;
 
--- Drop in dependency order so re-importing is clean
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS Booking_Audit;
 DROP TABLE IF EXISTS Payment;
@@ -144,15 +143,27 @@ CREATE TABLE Booking_Audit (
 ) ENGINE=InnoDB;
 
 -- ============================================================================
--- Triggers & Stored Procedures
+-- Triggers, Stored Functions & Stored Procedures
 -- ============================================================================
+DROP TRIGGER IF EXISTS trg_booking_created_audit;
 DROP TRIGGER IF EXISTS trg_booking_status_audit;
+DROP FUNCTION IF EXISTS fn_calculate_seat_fare;
+DROP FUNCTION IF EXISTS fn_flight_occupancy_pct;
 DROP PROCEDURE IF EXISTS sp_cancel_booking_with_refund;
 DROP PROCEDURE IF EXISTS sp_generate_seats_for_flight;
 
 DELIMITER //
 
--- Trigger: Automatically log every booking status change
+-- Trigger 1: Automatically log initial booking creation into Booking_Audit
+CREATE TRIGGER trg_booking_created_audit
+AFTER INSERT ON Booking
+FOR EACH ROW
+BEGIN
+  INSERT INTO Booking_Audit (old_status, new_status, changed_at, booking_id)
+  VALUES ('NEW', NEW.status, NOW(), NEW.booking_id);
+END //
+
+-- Trigger 2: Automatically log every booking status transition into Booking_Audit
 CREATE TRIGGER trg_booking_status_audit
 AFTER UPDATE ON Booking
 FOR EACH ROW
@@ -163,7 +174,44 @@ BEGIN
   END IF;
 END //
 
--- Stored Procedure: Generate cabin seats (First, Business, Economy) for a flight
+-- Database Function 1: Compute cabin-class adjusted fare in Tk
+CREATE FUNCTION fn_calculate_seat_fare(
+  p_base_price DECIMAL(10,2),
+  p_class VARCHAR(20)
+)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+  DECLARE v_multiplier DECIMAL(4,2) DEFAULT 1.00;
+  IF p_class = 'First' THEN
+    SET v_multiplier = 3.10;
+  ELSEIF p_class = 'Business' THEN
+    SET v_multiplier = 1.85;
+  END IF;
+  RETURN ROUND(p_base_price * v_multiplier, 0);
+END //
+
+-- Database Function 2: Compute live seat occupancy percentage for a flight
+CREATE FUNCTION fn_flight_occupancy_pct(p_flight_id INT)
+RETURNS DECIMAL(5,2)
+READS SQL DATA
+BEGIN
+  DECLARE v_total INT DEFAULT 0;
+  DECLARE v_booked INT DEFAULT 0;
+
+  SELECT COUNT(*),
+         SUM(CASE WHEN status = 'BOOKED' THEN 1 ELSE 0 END)
+    INTO v_total, v_booked
+  FROM Seat
+  WHERE flight_id = p_flight_id;
+
+  IF v_total = 0 THEN
+    RETURN 0.00;
+  END IF;
+  RETURN ROUND((COALESCE(v_booked, 0) / v_total) * 100, 2);
+END //
+
+-- Stored Procedure 1: Generate cabin seats (First, Business, Economy) for a flight
 CREATE PROCEDURE sp_generate_seats_for_flight(IN p_flight_id INT)
 BEGIN
   DECLARE r INT DEFAULT 1;
@@ -202,7 +250,7 @@ BEGIN
   END WHILE;
 END //
 
--- Stored Procedure: Cancel booking, apply refund policy, release seats
+-- Stored Procedure 2: Cancel booking, apply refund policy, release seats
 CREATE PROCEDURE sp_cancel_booking_with_refund(IN p_booking_id INT)
 BEGIN
   DECLARE v_hours INT DEFAULT 0;
@@ -243,9 +291,12 @@ END //
 DELIMITER ;
 
 -- ============================================================================
--- Seed Data (Airlines, Airports, Aircraft, Refund Policies, Flights & Seats)
--- Note: Register your own Customer & Admin accounts on register.php
+-- Seed Data (Fixed Admin, Airlines, Airports, Aircraft, Refund Policies, 10 Flights & Seats)
+-- Fixed Admin Login: admin@skybook.com / admin123
 -- ============================================================================
+INSERT INTO User (full_name, email, password_hash, phone, role) VALUES
+  ('SkyBook Administrator', 'admin@skybook.com', '$2y$12$6qe2rV3zqxzf.HvCMTV5FelRJ3UeqhVOCc.XdVAlOAripm6Z.QyGS', '+880 1812-495042', 'admin');
+
 INSERT INTO Airline (name, iata_code, country) VALUES
   ('Biman Bangladesh Airlines', 'BG', 'Bangladesh'),
   ('US-Bangla Airlines', 'BS', 'Bangladesh'),
@@ -260,14 +311,16 @@ INSERT INTO Airport (name, iata_code, city, country) VALUES
   ('Dubai International Airport', 'DXB', 'Dubai', 'United Arab Emirates'),
   ('Singapore Changi Airport', 'SIN', 'Singapore', 'Singapore'),
   ('Hamad International Airport', 'DOH', 'Doha', 'Qatar'),
-  ('London Heathrow Airport', 'LHR', 'London', 'United Kingdom');
+  ('London Heathrow Airport', 'LHR', 'London', 'United Kingdom'),
+  ('Suvarnabhumi Airport', 'BKK', 'Bangkok', 'Thailand');
 
 INSERT INTO Aircraft (model, total_seats, airline_id) VALUES
   ('Boeing 787-9 Dreamliner', 46, 1),
   ('Boeing 737-800', 46, 2),
   ('Boeing 777-300ER', 46, 3),
   ('Airbus A350-900', 46, 4),
-  ('Airbus A350-1000', 46, 5);
+  ('Airbus A350-1000', 46, 5),
+  ('Dash 8-Q400', 46, 1);
 
 INSERT INTO Refund_Policy (min_hours_before, refund_percent) VALUES
   (72, 90.00),
@@ -276,12 +329,16 @@ INSERT INTO Refund_Policy (min_hours_before, refund_percent) VALUES
   (0,   0.00);
 
 INSERT INTO Flight (flight_no, airline_id, aircraft_id, origin_id, dest_id, departure_time, arrival_time, base_price) VALUES
-  ('BG 347', 1, 1, 1, 4, '2026-12-10 08:30:00', '2026-12-10 13:15:00', 420.00),
-  ('EK 583', 3, 3, 1, 4, '2026-12-10 19:40:00', '2026-12-11 00:10:00', 510.00),
-  ('SQ 447', 4, 4, 1, 5, '2026-12-11 23:55:00', '2026-12-12 06:05:00', 460.00),
-  ('BS 141', 2, 2, 1, 3, '2026-12-10 09:15:00', '2026-12-10 10:20:00',  78.00),
-  ('QR 639', 5, 5, 1, 6, '2026-12-12 04:15:00', '2026-12-12 09:30:00', 485.00),
-  ('BG 201', 1, 1, 1, 7, '2026-12-13 11:00:00', '2026-12-13 21:40:00', 790.00);
+  ('BG 347', 1, 1, 1, 4, '2026-12-18 08:30:00', '2026-12-18 13:15:00', 45500.00),
+  ('EK 583', 3, 3, 1, 4, '2026-12-18 19:40:00', '2026-12-19 00:10:00', 54000.00),
+  ('SQ 447', 4, 4, 1, 5, '2026-12-19 23:55:00', '2026-12-20 06:05:00', 49500.00),
+  ('BS 141', 2, 2, 1, 3, '2026-12-18 09:15:00', '2026-12-18 10:20:00',  6500.00),
+  ('QR 639', 5, 5, 1, 6, '2026-12-20 04:15:00', '2026-12-20 09:30:00', 51500.00),
+  ('BG 201', 1, 1, 1, 7, '2026-12-21 11:00:00', '2026-12-21 21:40:00', 86000.00),
+  ('BS 213', 2, 2, 1, 8, '2026-12-19 10:30:00', '2026-12-19 13:55:00', 28500.00),
+  ('BG 415', 1, 6, 1, 2, '2026-12-18 14:20:00', '2026-12-18 15:10:00',  5200.00),
+  ('EK 585', 3, 3, 2, 4, '2026-12-22 21:10:00', '2026-12-23 01:45:00', 52500.00),
+  ('QR 641', 5, 5, 1, 6, '2026-12-23 16:00:00', '2026-12-23 21:15:00', 53000.00);
 
 CALL sp_generate_seats_for_flight(1);
 CALL sp_generate_seats_for_flight(2);
@@ -289,3 +346,7 @@ CALL sp_generate_seats_for_flight(3);
 CALL sp_generate_seats_for_flight(4);
 CALL sp_generate_seats_for_flight(5);
 CALL sp_generate_seats_for_flight(6);
+CALL sp_generate_seats_for_flight(7);
+CALL sp_generate_seats_for_flight(8);
+CALL sp_generate_seats_for_flight(9);
+CALL sp_generate_seats_for_flight(10);

@@ -19,9 +19,6 @@ $currentUser = current_user();
       <nav class="nav-links">
         <a href="index.php" class="<?= $activePage === 'flights' ? 'active' : '' ?>">Flights</a>
         <a href="my_bookings.php" class="<?= $activePage === 'bookings' ? 'active' : '' ?>">My Bookings</a>
-        <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
-          <a href="admin.php" class="<?= $activePage === 'admin' ? 'active' : '' ?>">Admin</a>
-        <?php endif; ?>
       </nav>
 
       <div>
